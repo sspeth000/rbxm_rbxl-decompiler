@@ -51,4 +51,4 @@ npm run dev
 The GitHub Actions workflow builds the WASM package and Vite site, then deploys web/dist to GitHub Pages on pushes to main. In repository Settings > Pages, select GitHub Actions as the build and deployment source.
 
 ## License
-MIT
+GNU General Public License v3.0. See [LICENSE](LICENSE).
