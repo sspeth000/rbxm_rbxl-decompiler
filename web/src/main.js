@@ -10,6 +10,25 @@ const status = $("status");
 const selectedFile = $("selected-file");
 let currentFile = null;
 let wasmReady = false;
+const safeMode = $("safe-mode");
+const safeModeWarning = $("safe-mode-warning");
+const MAX_SAFE_BYTES = 512 * 1024 * 1024;
+
+function updateSafeModeUI() {
+  const enabled = safeMode.checked;
+  safeModeWarning.classList.toggle("hidden", !enabled);
+  if (currentFile) {
+    processButton.disabled = !wasmReady || (!enabled && currentFile.size > MAX_SAFE_BYTES);
+    if (currentFile.size > MAX_SAFE_BYTES && !enabled) {
+      setStatus("This file exceeds the 512 MB safe-mode limit.", "error");
+    } else {
+      setStatus(enabled
+        ? "Unrestricted mode enabled. Large files may exhaust browser memory."
+        : "File ready. Everything will be processed locally.");
+    }
+  }
+}
+safeMode.addEventListener("change", updateSafeModeUI);
 
 function setStatus(message, kind = "") {
   status.textContent = message;
