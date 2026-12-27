@@ -152,9 +152,6 @@ pub fn decompile_file(bytes: &[u8], filename: &str) -> Result<JsValue, JsValue> 
     if bytes.is_empty() {
         return Err(JsValue::from_str("The selected file is empty."));
     }
-    if bytes.len() > MAX_INPUT_BYTES {
-        return Err(JsValue::from_str("File exceeds the current 512 MB browser-processing limit."));
-    }
 
     let lower = filename.to_ascii_lowercase();
     if !(lower.ends_with(".rbxm") || lower.ends_with(".rbxl")) {
