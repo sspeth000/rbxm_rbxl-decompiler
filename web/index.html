@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#10131b" />
+  <meta name="description" content="Browser-based Roblox RBXM and RBXL hierarchy and script exporter." />
+  <title>RBXM / RBXL Decompiler</title>
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <a class="brand" href="./"><span class="brand-mark">R</span><span>RBX<span class="muted-brand">Decompiler</span></span></a>
+      <span class="privacy"><span class="privacy-dot"></span> Local browser processing</span>
+    </header>
+    <main class="shell">
+      <section class="intro">
+        <div class="eyebrow"><span class="eyebrow-line"></span> ROBLOX FILE TOOLKIT</div>
+        <h1>Unpack your<br /><span>Roblox files.</span></h1>
+        <p class="subtitle">Extract readable scripts, preserve the instance hierarchy, and export the complete project as a ZIP. All processing happens in your browser.</p>
+      </section>
+      <section class="upload-card" aria-label="Upload Roblox file">
+        <input id="file-input" type="file" accept=".rbxm,.rbxl,application/octet-stream" hidden />
+        <button id="drop-zone" class="drop-zone" type="button">
+          <span class="upload-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M4 16.5v2A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5v-2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <strong>Drop your Roblox file here</strong>
+          <span>or tap to browse your files</span>
+          <span class="file-types"><span>.RBXM</span><span>.RBXL</span><span>UP TO 512 MB</span></span>
+        </button>
+        <div id="selected-file" class="selected-file hidden">
+          <div class="file-symbol">RBX</div>
+          <div class="file-meta"><strong id="file-name"></strong><span id="file-size"></span></div>
+          <button id="remove-file" class="icon-button" type="button" aria-label="Remove selected file">×</button>
+        </div>
+        <button id="process-button" class="primary-button" type="button" disabled><span>Decompile &amp; export</span><span aria-hidden="true">↗</span></button>
+        <div id="status" class="status" role="status" aria-live="polite">Choose a file to begin.</div>
+        <div id="progress-wrap" class="progress-wrap hidden"><div id="progress-bar" class="progress-bar"></div></div>
+      </section>
+      <section class="feature-grid">
+        <article class="feature"><span class="feature-icon">⌘</span><div><strong>Real hierarchy</strong><p>Keep parent-child relationships and instance names.</p></div></article>
+        <article class="feature"><span class="feature-icon">{ }</span><div><strong>Readable scripts</strong><p>Export available Script, LocalScript, and ModuleScript source.</p></div></article>
+        <article class="feature"><span class="feature-icon">▤</span><div><strong>Full XML snapshots</strong><p>Get complete .rbxlx and .rbxmx files at the ZIP root.</p></div></article>
+        <article class="feature"><span class="feature-icon">⇩</span><div><strong>One ZIP download</strong><p>Keep extracted files and object companions together.</p></div></article>
+      </section>
+      <footer><span>RBXDecompiler · Open-source project</span><a href="https://github.com/sspeth000/rbxm_rbxl-decompiler" target="_blank" rel="noreferrer">View source ↗</a></footer>
+    </main>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
