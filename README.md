@@ -1,6 +1,6 @@
 # RBXM / RBXL Decompiler
 
-A browser-based Roblox model/place exporter. It parses .rbxm and .rbxl files locally, extracts available script source, preserves the parsed hierarchy and properties as XML, and packages the result into a ZIP.
+A browser-based Roblox model/place exporter. It parses .rbxm and .rbxl files locally, extracts available script source, preserves the parsed hierarchy and properties as XML, and packages the result into a ZIP. View the website at https://sspeth000.github.io/rbxm_rbxl-decompiler/
 
 ## Architecture
 - Rust + rbx_binary parse Roblox binary files.
