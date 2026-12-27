@@ -9,11 +9,29 @@ A browser-based Roblox model/place exporter. It parses .rbxm and .rbxl files loc
 - JavaScript + JSZip builds the downloadable archive.
 - GitHub Pages hosts the static application. Uploaded files are not sent to a server.
 
-## ZIP contents
-The archive contains a hierarchy-shaped set of folders, an .rbxmx companion for every instance, readable .lua files when a script has a readable Source string, manifest.json, and two complete XML snapshots at the archive root: Full_Project.rbxlx and Full_Project.rbxmx.
+## ZIP layout
+```text
+export/
+├── Scripts/
+│   └── Workspace/
+│       └── ServerScriptService/
+│           └── Example [Script].server.lua
+├── Instances/
+│   └── Workspace/
+│       └── ServerScriptService/
+│           └── Example [Script].rbxmx
+├── Full_Project.rbxlx
+├── Full_Project.rbxmx
+└── manifest.json
+```
+
+- `Scripts/` contains readable Lua source, separated into Script, LocalScript, and ModuleScript extensions.
+- `Instances/` contains one .rbxmx companion per instance.
+- Both folders mirror the original parent-child hierarchy. Folder names include the Roblox class to make same-named objects easier to distinguish.
+- The two complete XML snapshots and `manifest.json` stay at the ZIP root for quick access.
 
 ## Current limitations
-This is an early implementation. Script source is exported only when a readable Source string exists in the parsed instance. It cannot reconstruct source that is absent or recover original source from compiled bytecode. The rbx-dom property coverage documentation lists Bytecode as unsupported by its current binary/XML property coverage. Some Roblox-specific data may therefore be preserved only to the extent supported by the parser and serializer.
+Script source is exported only when a readable Source string exists in the parsed instance. It cannot reconstruct source that is absent or recover original source from compiled bytecode. The rbx-dom property coverage documentation lists Bytecode as unsupported by its current binary/XML property coverage. Some Roblox-specific data may therefore be preserved only to the extent supported by the parser and serializer.
 
 The browser build currently has a 512 MB input limit. Very large places may also exceed available browser memory.
 
