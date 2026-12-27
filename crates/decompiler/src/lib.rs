@@ -4,8 +4,6 @@ use serde::Serialize;
 use std::io::Cursor;
 use wasm_bindgen::prelude::*;
 
-const MAX_INPUT_BYTES: usize = 512 * 1024 * 1024;
-
 #[derive(Serialize)]
 struct OutputFile {
     path: String,
