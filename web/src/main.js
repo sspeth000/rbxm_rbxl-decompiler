@@ -45,16 +45,18 @@ function chooseFile(file) {
     currentFile = null; selectedFile.classList.add("hidden"); processButton.disabled = true;
     setStatus("That file type isn't supported. Choose .rbxm or .rbxl.", "error"); return;
   }
-  if (file.size > 512 * 1024 * 1024) {
-    currentFile = null; selectedFile.classList.add("hidden"); processButton.disabled = true;
-    setStatus("This file exceeds the current 512 MB limit.", "error"); return;
-  }
   currentFile = file;
   $("file-name").textContent = file.name;
   $("file-size").textContent = formatSize(file.size);
   selectedFile.classList.remove("hidden");
-  processButton.disabled = !wasmReady;
-  setStatus("File ready. Everything will be processed locally.");
+  processButton.disabled = !wasmReady || (!safeMode.checked && file.size > MAX_SAFE_BYTES);
+  if (!safeMode.checked && file.size > MAX_SAFE_BYTES) {
+    setStatus("This file exceeds the 512 MB safe-mode limit. Enable unrestricted mode to continue.", "error");
+  } else {
+    setStatus(safeMode.checked
+      ? "Unrestricted mode enabled. Large files may exhaust browser memory."
+      : "File ready. Everything will be processed locally.");
+  }
 }
 dropZone.addEventListener("click", () => input.click());
 input.addEventListener("change", () => chooseFile(input.files?.[0]));
@@ -88,6 +90,10 @@ function setProgress(percent) {
 }
 processButton.addEventListener("click", async () => {
   if (!currentFile || !wasmReady) return;
+  if (!safeMode.checked && currentFile.size > MAX_SAFE_BYTES) {
+    setStatus("This file exceeds the 512 MB safe-mode limit. Enable unrestricted mode to continue.", "error");
+    return;
+  }
   processButton.disabled = true;
   setProgress(8); setStatus("Reading the selected file...");
   try {
@@ -121,14 +127,14 @@ processButton.addEventListener("click", async () => {
     setStatus(error?.message || "Decompilation failed. Check the file and try again.", "error");
     $("progress-wrap").classList.add("hidden");
   } finally {
-    processButton.disabled = !currentFile;
+    processButton.disabled = !currentFile || (!safeMode.checked && currentFile.size > MAX_SAFE_BYTES);
   }
 });
 async function start() {
   try {
     await init();
     wasmReady = true;
-    processButton.disabled = !currentFile;
+    processButton.disabled = !currentFile || (!safeMode.checked && currentFile.size > MAX_SAFE_BYTES);
     setStatus(currentFile ? "File ready. Everything will be processed locally." : "Choose a file to begin.");
   } catch (error) {
     console.error(error);
