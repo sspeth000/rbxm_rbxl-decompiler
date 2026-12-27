@@ -189,11 +189,11 @@ footer a { color: #c2ccda; text-decoration: none; }
   background: #d5dce6;
   transition: transform .18s, background .18s;
 }
-.safe-mode-control input:checked + .switch-track {
+.safe-mode-control.enabled .switch-track {
   border-color: var(--accent);
   background: #527b35;
 }
-.safe-mode-control input:checked + .switch-track::after {
+.safe-mode-control.enabled .switch-track::after {
   transform: translateX(18px);
   background: var(--accent);
 }
