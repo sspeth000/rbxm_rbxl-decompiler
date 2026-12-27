@@ -25,12 +25,21 @@
           <span class="upload-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M4 16.5v2A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5v-2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           <strong>Drop your Roblox file here</strong>
           <span>or tap to browse your files</span>
-          <span class="file-types"><span>.RBXM</span><span>.RBXL</span><span>UP TO 512 MB</span></span>
+          <span class="file-types"><span>.RBXM</span><span>.RBXL</span><span>512 MB SAFE MODE</span></span>
         </button>
         <div id="selected-file" class="selected-file hidden">
           <div class="file-symbol">RBX</div>
           <div class="file-meta"><strong id="file-name"></strong><span id="file-size"></span></div>
           <button id="remove-file" class="icon-button" type="button" aria-label="Remove selected file">×</button>
+        </div>
+        <label class="safe-mode-control" for="safe-mode">
+          <span class="safe-mode-copy"><strong>Safe Mode</strong><span>Off keeps the 512 MB file-size limit.</span></span>
+          <input id="safe-mode" type="checkbox" role="switch" />
+          <span class="switch-track" aria-hidden="true"></span>
+        </label>
+        <div id="safe-mode-warning" class="safe-mode-warning hidden" role="alert">
+          <strong>Unrecommended for lower-end devices</strong>
+          <span>Unrestricted mode removes the 512 MB cap, but very large files can still run out of browser memory or crash the tab.</span>
         </div>
         <button id="process-button" class="primary-button" type="button" disabled><span>Decompile &amp; export</span><span aria-hidden="true">↗</span></button>
         <div id="status" class="status" role="status" aria-live="polite">Choose a file to begin.</div>
