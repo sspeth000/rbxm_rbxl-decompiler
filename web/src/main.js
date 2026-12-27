@@ -12,10 +12,12 @@ let currentFile = null;
 let wasmReady = false;
 const safeMode = $("safe-mode");
 const safeModeWarning = $("safe-mode-warning");
+const safeModeControl = safeMode.closest(".safe-mode-control");
 const MAX_SAFE_BYTES = 512 * 1024 * 1024;
 
 function updateSafeModeUI() {
   const enabled = safeMode.checked;
+  safeModeControl.classList.toggle("enabled", enabled);
   safeModeWarning.classList.toggle("hidden", !enabled);
   if (currentFile) {
     processButton.disabled = !wasmReady || (!enabled && currentFile.size > MAX_SAFE_BYTES);
@@ -29,6 +31,7 @@ function updateSafeModeUI() {
   }
 }
 safeMode.addEventListener("change", updateSafeModeUI);
+updateSafeModeUI();
 
 function setStatus(message, kind = "") {
   status.textContent = message;
