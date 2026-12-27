@@ -1,6 +1,6 @@
 # RBXM / RBXL Decompiler
 
-A browser-based Roblox model/place exporter. It parses .rbxm and .rbxl files locally, extracts available script source, preserves the parsed hierarchy and properties as XML, and packages the result into a ZIP. View the [Website](https://sspeth000.github.io/rbxm_rbxl-decompiler)
+A browser-based Roblox model/place exporter. It parses .rbxm and .rbxl files locally, extracts available script source, preserves the parsed hierarchy and properties as XML, and packages the result into a ZIP. View the [website.](https://sspeth000.github.io/rbxm_rbxl-decompiler)
 
 ## Architecture
 - Rust + rbx_binary parse Roblox binary files.
@@ -51,4 +51,4 @@ npm run dev
 The GitHub Actions workflow builds the WASM package and Vite site, then deploys web/dist to GitHub Pages on pushes to main. In repository Settings > Pages, select GitHub Actions as the build and deployment source.
 
 ## License
-GNU General Public License v3.0. See [Liscense](https://github.com/sspeth000/rbxm_rbxl-decompiler/tree/main?tab=License-1-ov-file).
+GNU General Public License v3.0. See [liscense.](https://github.com/sspeth000/rbxm_rbxl-decompiler/tree/main?tab=License-1-ov-file).
