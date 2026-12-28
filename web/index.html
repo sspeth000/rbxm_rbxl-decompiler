@@ -33,13 +33,13 @@
           <button id="remove-file" class="icon-button" type="button" aria-label="Remove selected file">×</button>
         </div>
         <label class="safe-mode-control" for="safe-mode">
-          <span class="safe-mode-copy"><strong>Safe Mode</strong><span>Off keeps the 512 MB file-size limit.</span></span>
+          <span class="safe-mode-copy"><strong>Safe Mode</strong><span>Limits files to 512 MB when enabled.</span></span>
           <input id="safe-mode" type="checkbox" role="switch" checked />
           <span class="switch-track" aria-hidden="true"></span>
         </label>
         <div id="safe-mode-warning" class="safe-mode-warning hidden" role="alert">
-          <strong>Unrecommended for lower-end devices</strong>
-          <span>Unrestricted mode removes the 512 MB cap, but very large files can still run out of browser memory or crash the tab.</span>
+          <strong>Safe Mode is off</strong>
+          <span>The 512 MB file-size limit is disabled. Very large files may run out of browser memory or crash the tab.</span>
         </div>
         <button id="process-button" class="primary-button" type="button" disabled><span>Decompile &amp; export</span><span aria-hidden="true">↗</span></button>
         <div id="status" class="status" role="status" aria-live="polite">Choose a file to begin.</div>
