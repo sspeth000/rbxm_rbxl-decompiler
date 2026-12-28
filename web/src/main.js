@@ -18,15 +18,15 @@ const MAX_SAFE_BYTES = 512 * 1024 * 1024;
 function updateSafeModeUI() {
   const enabled = safeMode.checked;
   safeModeControl.classList.toggle("enabled", enabled);
-  safeModeWarning.classList.toggle("hidden", !enabled);
+  safeModeWarning.classList.toggle("hidden", enabled);
   if (currentFile) {
-    processButton.disabled = !wasmReady || (!enabled && currentFile.size > MAX_SAFE_BYTES);
-    if (currentFile.size > MAX_SAFE_BYTES && !enabled) {
-      setStatus("This file exceeds the 512 MB safe-mode limit.", "error");
+    processButton.disabled = !wasmReady || (enabled && currentFile.size > MAX_SAFE_BYTES);
+    if (currentFile.size > MAX_SAFE_BYTES && enabled) {
+      setStatus("This file exceeds the 512 MB Safe Mode limit. Turn Safe Mode off to continue.", "error");
     } else {
       setStatus(enabled
-        ? "Unrestricted mode enabled. Large files may exhaust browser memory."
-        : "File ready. Everything will be processed locally.");
+        ? "Safe Mode is on. Files are limited to 512 MB."
+        : "Safe Mode is off. Large files may exhaust browser memory.");
     }
   }
 }
@@ -52,13 +52,13 @@ function chooseFile(file) {
   $("file-name").textContent = file.name;
   $("file-size").textContent = formatSize(file.size);
   selectedFile.classList.remove("hidden");
-  processButton.disabled = !wasmReady || (!safeMode.checked && file.size > MAX_SAFE_BYTES);
-  if (!safeMode.checked && file.size > MAX_SAFE_BYTES) {
-    setStatus("This file exceeds the 512 MB safe-mode limit. Enable unrestricted mode to continue.", "error");
+  processButton.disabled = !wasmReady || (safeMode.checked && file.size > MAX_SAFE_BYTES);
+  if (safeMode.checked && file.size > MAX_SAFE_BYTES) {
+    setStatus("This file exceeds the 512 MB Safe Mode limit. Turn Safe Mode off to continue.", "error");
   } else {
     setStatus(safeMode.checked
-      ? "Unrestricted mode enabled. Large files may exhaust browser memory."
-      : "File ready. Everything will be processed locally.");
+      ? "Safe Mode is on. Files are limited to 512 MB."
+      : "Safe Mode is off. Large files may exhaust browser memory.");
   }
 }
 dropZone.addEventListener("click", () => input.click());
@@ -93,8 +93,8 @@ function setProgress(percent) {
 }
 processButton.addEventListener("click", async () => {
   if (!currentFile || !wasmReady) return;
-  if (!safeMode.checked && currentFile.size > MAX_SAFE_BYTES) {
-    setStatus("This file exceeds the 512 MB safe-mode limit. Enable unrestricted mode to continue.", "error");
+  if (safeMode.checked && currentFile.size > MAX_SAFE_BYTES) {
+    setStatus("This file exceeds the 512 MB Safe Mode limit. Turn Safe Mode off to continue.", "error");
     return;
   }
   processButton.disabled = true;
@@ -130,7 +130,7 @@ processButton.addEventListener("click", async () => {
     setStatus(error?.message || "Decompilation failed. Check the file and try again.", "error");
     $("progress-wrap").classList.add("hidden");
   } finally {
-    processButton.disabled = !currentFile || (!safeMode.checked && currentFile.size > MAX_SAFE_BYTES);
+    processButton.disabled = !currentFile || (safeMode.checked && currentFile.size > MAX_SAFE_BYTES);
   }
 });
 async function start() {
@@ -138,7 +138,7 @@ async function start() {
     await init();
     wasmReady = true;
     processButton.disabled = !currentFile || (!safeMode.checked && currentFile.size > MAX_SAFE_BYTES);
-    setStatus(currentFile ? "File ready. Everything will be processed locally." : "Choose a file to begin.");
+    setStatus(currentFile ? (safeMode.checked ? "Safe Mode is on. Files are limited to 512 MB." : "Safe Mode is off. Large files may exhaust browser memory.") : "Choose a file to begin.");
   } catch (error) {
     console.error(error);
     setStatus("The WebAssembly engine could not load. Refresh the page or check the deployment build.", "error");
